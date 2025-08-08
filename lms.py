@@ -9,6 +9,10 @@ class LMS:
         self.books = []
         self.borrowed_books = []
         self.users = []
+
+    def invalid_option_response(self, option):
+        print(f"{option} is an ivalid choice. Choose a whole number from 1-8")
+        main()
     
     def add_book(self, isbn: int, name: str, author: str, date_registered):
         book = {'ISBN': isbn, "Name": name, "Author": author, "Date": date_registered}
@@ -145,6 +149,8 @@ def main():
         lms.save_info_to_file()
     elif option == '8':
         lms.exit_program()
+    else:
+        lms.invalid_option_response(option)
 
 # Run the program
 if __name__ == "__main__":

@@ -46,6 +46,16 @@ class LMS:
             print(f"Registration Date: {user['Date']}\n")
         main()
 
+    def view_borrowed_books(self):
+        for i, borrowed_book in enumerate(self.borrowed_books, start=1):
+            print(f"\nBorrowed Book #{i}")
+            print(f"ISBN: {borrowed_book['ISBN']}")
+            print(f"Book Name: {borrowed_book['Name']}")
+            print(f"Borrowed by: {borrowed_book['Borrowed by']}")
+            print(f"Borrowed on: {borrowed_book['Borrowed on']}")
+            print(f"To be returned on: {borrowed_book['Return by']}\n")
+        main()
+
     def save_info_to_file(self):
         try:
             with open('library_books.json', 'w') as f:
@@ -130,7 +140,7 @@ def main():
     elif option == '5':
         lms.view_users()
     elif option == '6':
-        pass
+        lms.view_borrowed_books()
     elif option == '7':
         lms.save_info_to_file()
     elif option == '8':

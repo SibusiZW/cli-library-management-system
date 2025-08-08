@@ -44,6 +44,7 @@ class LMS:
             print(f"User Name: {user['User Name']}")
             print(f"Subscription Plan: {user['Subscription Type']}")
             print(f"Registration Date: {user['Date']}\n")
+            main()
 
     def save_info_to_file(self):
         try:
@@ -126,7 +127,7 @@ def main():
     elif option == '4':
         lms.view_books()
     elif option == '5':
-        pass
+        lms.view_users()
     elif option == '6':
         pass
     elif option == '7':

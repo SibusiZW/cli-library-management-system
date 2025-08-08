@@ -1,0 +1,14 @@
+[
+    {
+        "ISBN": 12345678,
+        "Name": "Olver Twist",
+        "Author": "Charles Dickens",
+        "Date": "2025-08-08"
+    },
+    {
+        "ISBN": 34567,
+        "Name": "Thngs Fall Apart",
+        "Author": "Chinua Achebe",
+        "Date": "2025-08-08"
+    }
+]

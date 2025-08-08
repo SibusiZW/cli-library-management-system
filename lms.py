@@ -44,7 +44,7 @@ class LMS:
             print(f"User Name: {user['User Name']}")
             print(f"Subscription Plan: {user['Subscription Type']}")
             print(f"Registration Date: {user['Date']}\n")
-            main()
+        main()
 
     def save_info_to_file(self):
         try:
@@ -53,6 +53,7 @@ class LMS:
             with open('library_borrowed_books.json', 'w') as f:
                 json.dump(self.borrowed_books, f, indent=4)
             with open('library_users.json', 'w') as f:
+                data = self.users
                 json.dump(self.users, f, indent=4)
             print("Data saved succesfully\n")
         except json.decoder.JSONDecodeError:
@@ -77,9 +78,8 @@ class LMS:
             with open('library_users.json', 'r') as f:
                 data = json.load(f)
                 self.users = data
-        except json.decoder.JSONDecodeError:
+        except FileNotFoundError:
             print("Couldn't merge data starting afresh")
-        
 
 # New instance of the LMS class
 lms = LMS()
@@ -89,6 +89,7 @@ lms.merge_data() # Adds info to the arrays which store informatio for the system
 def main():
     print("==================================================Library Management System==================================================")
     print("\t\t\tChoose option 7 to save information before exiting the system\t\t\t")
+
     # Display options for the user
     
     print("1. Add Book")
